@@ -1,0 +1,98 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+SET
+CREATE TABLE
+DO
+INSERT 0 120000
+ANALYZE
+    part    | count 
+------------+-------
+ bm_2031_01 | 10192
+ bm_2031_02 |  9206
+ bm_2031_03 | 10192
+ bm_2031_04 |  9863
+ bm_2031_05 | 10191
+ bm_2031_06 |  9863
+ bm_2031_07 | 10192
+ bm_2031_08 | 10192
+ bm_2031_09 |  9863
+ bm_2031_10 | 10192
+ bm_2031_11 |  9863
+ bm_2031_12 | 10191
+(12 rows)
+
+SET
+PRUNING_OFF
+                                                                       QUERY PLAN                                                                       
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ Append  (cost=0.00..3775.70 rows=340 width=35) (actual time=14.928..34.736 rows=329 loops=1)
+   Buffers: local read=1974
+   ->  Seq Scan on bm_2031_01 booking_monthly_1  (cost=0.00..319.88 rows=1 width=33) (actual time=2.736..2.736 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10192
+         Buffers: local read=167
+   ->  Seq Scan on bm_2031_02 booking_monthly_2  (cost=0.00..289.09 rows=1 width=35) (actual time=2.484..2.485 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 9206
+         Buffers: local read=151
+   ->  Seq Scan on bm_2031_03 booking_monthly_3  (cost=0.00..320.88 rows=1 width=35) (actual time=2.909..2.909 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10192
+         Buffers: local read=168
+   ->  Seq Scan on bm_2031_04 booking_monthly_4  (cost=0.00..309.94 rows=1 width=35) (actual time=2.620..2.620 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 9863
+         Buffers: local read=162
+   ->  Seq Scan on bm_2031_05 booking_monthly_5  (cost=0.00..320.87 rows=1 width=35) (actual time=2.941..2.941 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10191
+         Buffers: local read=168
+   ->  Seq Scan on bm_2031_06 booking_monthly_6  (cost=0.00..309.94 rows=329 width=35) (actual time=1.225..2.806 rows=329 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 9534
+         Buffers: local read=162
+   ->  Seq Scan on bm_2031_07 booking_monthly_7  (cost=0.00..320.88 rows=1 width=35) (actual time=3.140..3.140 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10192
+         Buffers: local read=168
+   ->  Seq Scan on bm_2031_08 booking_monthly_8  (cost=0.00..320.88 rows=1 width=35) (actual time=3.254..3.254 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10192
+         Buffers: local read=168
+   ->  Seq Scan on bm_2031_09 booking_monthly_9  (cost=0.00..309.94 rows=1 width=35) (actual time=3.084..3.084 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 9863
+         Buffers: local read=162
+   ->  Seq Scan on bm_2031_10 booking_monthly_10  (cost=0.00..320.88 rows=1 width=35) (actual time=2.881..2.882 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10192
+         Buffers: local read=168
+   ->  Seq Scan on bm_2031_11 booking_monthly_11  (cost=0.00..309.94 rows=1 width=35) (actual time=2.825..2.825 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 9863
+         Buffers: local read=162
+   ->  Seq Scan on bm_2031_12 booking_monthly_12  (cost=0.00..320.87 rows=1 width=36) (actual time=2.959..2.959 rows=0 loops=1)
+         Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+         Rows Removed by Filter: 10191
+         Buffers: local read=168
+ Planning:
+   Buffers: shared hit=162
+ Planning Time: 1.294 ms
+ Execution Time: 34.842 ms
+(54 rows)
+
+SET
+PRUNING_ON
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on bm_2031_06 booking_monthly  (cost=0.00..309.94 rows=329 width=35) (actual time=1.388..3.667 rows=329 loops=1)
+   Filter: ((start_at >= '2031-06-15 00:00:00+00'::timestamp with time zone) AND (start_at < '2031-06-16 00:00:00+00'::timestamp with time zone))
+   Rows Removed by Filter: 9534
+   Buffers: local read=162
+ Planning Time: 0.484 ms
+ Execution Time: 3.729 ms
+(6 rows)
+
+ROLLBACK

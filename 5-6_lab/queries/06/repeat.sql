@@ -1,0 +1,12 @@
+\echo WARMUP
+\ir queries.sql
+\echo RUN1
+\ir queries.sql
+\echo RUN2
+\ir queries.sql
+\echo RUN3
+\ir queries.sql
+\echo RUN4
+\ir queries.sql
+\echo RUN5
+\ir queries.sql

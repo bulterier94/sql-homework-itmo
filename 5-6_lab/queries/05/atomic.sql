@@ -1,0 +1,13 @@
+-- A
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+UPDATE room SET capacity=capacity+1 WHERE room_code='P5-A';
+-- B!
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+UPDATE room SET capacity=capacity+2 WHERE room_code='P5-A';
+-- A
+COMMIT;
+-- B
+COMMIT;
+SELECT capacity FROM room WHERE room_code='P5-A';
