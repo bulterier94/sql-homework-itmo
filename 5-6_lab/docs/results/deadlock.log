@@ -1,0 +1,8 @@
+2026-12-21 21:05:35.289 MSK [17] ERROR:  deadlock detected
+2026-12-21 21:05:35.289 MSK [17] DETAIL:  Process 17 waits for ShareLock on transaction 812; blocked by process 19.
+	Process 19 waits for ShareLock on transaction 811; blocked by process 17.
+	Process 17: UPDATE room SET capacity=capacity+1 WHERE room_code='P5-B';
+	Process 19: UPDATE room SET capacity=capacity+2 WHERE room_code='P5-A';
+2026-12-21 21:05:35.289 MSK [17] HINT:  See server log for query details.
+2026-12-21 21:05:35.289 MSK [17] CONTEXT:  while locking tuple (1,54) in relation "room"
+2026-12-21 21:05:35.289 MSK [17] STATEMENT:  UPDATE room SET capacity=capacity+1 WHERE room_code='P5-B';

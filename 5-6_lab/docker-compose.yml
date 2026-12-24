@@ -1,0 +1,30 @@
+name: coworking56
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: coworking
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/10_init.sql:ro
+      - ./schema.sql:/docker-entrypoint-initdb.d/20_schema.sql:ro
+      - ./queries:/labs:ro
+    command: ["postgres", "-c", "log_lock_waits=on"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U app -d coworking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  adminer:
+    image: adminer:latest
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8082}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

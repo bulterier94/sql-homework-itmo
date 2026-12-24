@@ -1,0 +1,125 @@
+A 17
+B 19
+
+read | READ UNCOMMITTED
+  A 00000 10
+  B 00000 
+  A 00000 11
+  PASS
+
+phantom | READ UNCOMMITTED
+  A 00000 2
+  B 00000 
+  A 00000 3
+  PASS
+
+lost | READ UNCOMMITTED
+  A 00000 10
+  B 00000 10
+  A 00000 
+  A 00000 11
+  PASS
+
+read | READ COMMITTED
+  A 00000 10
+  B 00000 
+  A 00000 11
+  PASS
+
+phantom | READ COMMITTED
+  A 00000 2
+  B 00000 
+  A 00000 3
+  PASS
+
+lost | READ COMMITTED
+  A 00000 10
+  B 00000 10
+  A 00000 
+  A 00000 11
+  PASS
+
+read | REPEATABLE READ
+  A 00000 10
+  B 00000 
+  A 00000 10
+  PASS
+
+phantom | REPEATABLE READ
+  A 00000 2
+  B 00000 
+  A 00000 2
+  PASS
+
+lost | REPEATABLE READ
+  A 00000 10
+  B 00000 10
+  A 40001 ERROR:  40001: could not serialize access due to concurrent update | LOCATION:  GetTupleForTrigger, trigger.c:3419
+  A 00000 12
+  PASS
+
+read | SERIALIZABLE
+  A 00000 10
+  B 00000 
+  A 00000 10
+  PASS
+
+phantom | SERIALIZABLE
+  A 00000 2
+  B 00000 
+  A 00000 2
+  PASS
+
+lost | SERIALIZABLE
+  A 00000 10
+  B 00000 10
+  A 40001 ERROR:  40001: could not serialize access due to concurrent update | LOCATION:  GetTupleForTrigger, trigger.c:3419
+  A 00000 12
+  PASS
+
+atomic | READ COMMITTED
+  A 00000 
+  B waits for A (pg_blocking_pids)
+  A 00000 
+  B 00000 
+  B 00000 13
+  PASS
+
+deadlock | READ COMMITTED
+  A 00000 
+  B 00000 
+  A waits for B (pg_blocking_pids)
+  B 00000 
+  A 40P01 ERROR:  40P01: deadlock detected | DETAIL:  Process 17 waits for ShareLock on transaction 812; blocked by process 19. | Process 19 waits for ShareLock on transaction 811; blocked by process 17. | HINT:  See server log for query details. | CONTEXT:  while locking tuple (1,54) in relation "room" | LOCATION:  DeadLockReport, deadlock.c:1135
+  A 00000 
+  B 00000 
+  A 00000 12 | 22
+  PASS
+
+ordered | READ COMMITTED
+  A 00000 P5-A | P5-B
+  B waits for A (pg_blocking_pids)
+  A 00000 
+  B 00000 P5-A | P5-B
+  B 00000 13 | 23
+  PASS
+
+locked | READ COMMITTED
+  A 00000 t
+  B waits for A (pg_blocking_pids)
+  A 00000 
+  B 00000 f
+  B 00000 
+  A 00000 1
+  PASS
+
+exclude | READ COMMITTED
+  A 00000 
+  B waits for A (pg_blocking_pids)
+  A 00000 
+  B 23P01 ERROR:  23P01: conflicting key value violates exclusion constraint "booking_no_overlap" | DETAIL:  Key (room_id, tstzrange(start_at, end_at, '[)'::text))=(134, ["2032-03-02 13:30:00+03","2032-03-02 14:30:00+03")) conflicts with existing key (room_id, tstzrange(start_at, end_at, '[)'::text))=(134, ["2032-03-02 13:00:00+03","2032-03-02 14:00:00+03")). | SCHEMA NAME:  public | TABLE NAME:  booking | CONSTRAINT NAME:  booking_no_overlap | LOCATION:  check_exclusion_or_unique_constraint, execIndexing.c:883
+  B 00000 
+  A 00000 1
+  PASS
+
+17/17 PASS
