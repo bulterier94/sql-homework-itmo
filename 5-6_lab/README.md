@@ -23,7 +23,6 @@ docker compose logs db | grep -A 8 "deadlock detected"
 Ожидаемый итог — `17/17 PASS`. Ошибки 40001, 40P01 и 23P01 предусмотрены сценариями. Для отдельной проверки сообщения о занятом времени выполните
 
 ```bash
-python -m pip install -r requirements.txt
 python booking.py
 ```
 
